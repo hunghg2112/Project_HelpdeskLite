@@ -16,34 +16,34 @@ Giao diện đăng nhập xác thực người dùng và màn hình chính tiế
 
 ![Màn hình đăng nhập](HelpdeskLite/HelpdeskLite/docs/01-dang-nhap.png)
 
-![Màn hình chính - Gửi yêu cầu hỗ trợ](HelpdeskLite/docs/02-gui-yeu-cau.png)
+![Màn hình chính - Gửi yêu cầu hỗ trợ](HelpdeskLite/HelpdeskLite/docs/02-gui-yeu-cau.png)
 
 ---
 
 ### 2. Màn hình Quản lý Danh mục (CRUD - Thêm/Sửa/Xóa)
 Chức năng quản trị danh mục **Loại sự cố** và **Tài khoản người dùng** (kèm cơ chế phân quyền động theo vai trò `Admin`, `IT`, `NhanVien`).
 
-![Màn hình CRUD Loại sự cố](HelpdeskLite/docs/05-loai-su-co.png)
+![Màn hình CRUD Loại sự cố](HelpdeskLite/HelpdeskLite/docs/05-loai-su-co.png)
 
-![Màn hình CRUD Tài khoản người dùng](HelpdeskLite/docs/07-tai-khoan.png)
+![Màn hình CRUD Tài khoản người dùng](HelpdeskLite/HelpdeskLite/docs/07-tai-khoan.png)
 
-![Phân quyền giao diện theo vai trò Nhân viên](HelpdeskLite/docs/08-phan-quyen-nv.png)
+![Phân quyền giao diện theo vai trò Nhân viên](HelpdeskLite/HelpdeskLite/docs/08-phan-quyen-nv.png)
 
 ---
 
 ### 3. Màn hình Thực thi Nghiệp vụ chính (Tra cứu & Xử lý sự cố kỹ thuật)
 Kỹ thuật viên IT tra cứu, lọc phiếu theo trạng thái và thực hiện cập nhật tiến độ xử lý sự cố (sử dụng `SqlTransaction` ghi đồng thời vào bảng `YeuCauHoTro` và `LichSuXuLy`).
 
-![Màn hình Tra cứu phiếu sự cố](HelpdeskLite/docs/03-tra-cuu.png)
+![Màn hình Tra cứu phiếu sự cố](HelpdeskLite/HelpdeskLite/docs/03-tra-cuu.png)
 
-![Màn hình Nghiệp vụ xử lý sự cố](HelpdeskLite/docs/04-xu-ly-su-co.png)
+![Màn hình Nghiệp vụ xử lý sự cố](HelpdeskLite/HelpdeskLite/docs/04-xu-ly-su-co.png)
 
 ---
 
 ### 4. Màn hình Báo cáo - Thống kê
 Tổng hợp số liệu phiếu yêu cầu hỗ trợ theo trạng thái xử lý, danh mục loại sự cố và mức độ ưu tiên.
 
-![Màn hình Thống kê báo cáo](HelpdeskLite/docs/06-thong-ke.png)
+![Màn hình Thống kê báo cáo](HelpdeskLite/HelpdeskLite/docs/06-thong-ke.png)
 
 ---
 
