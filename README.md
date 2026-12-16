@@ -14,7 +14,7 @@
 ### 1. Màn hình Chính / Tổng quan hệ thống
 Giao diện đăng nhập xác thực người dùng và màn hình chính tiếp nhận yêu cầu hỗ trợ kỹ thuật của hệ thống `HelpdeskLite`.
 
-![Màn hình đăng nhập](HelpdeskLite/docs/01-dang-nhap.png)
+![Màn hình đăng nhập](HelpdeskLite/HelpdeskLite/docs/01-dang-nhap.png)
 
 ![Màn hình chính - Gửi yêu cầu hỗ trợ](HelpdeskLite/docs/02-gui-yeu-cau.png)
 
