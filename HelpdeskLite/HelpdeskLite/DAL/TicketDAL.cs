@@ -16,7 +16,36 @@ namespace HelpdeskLite.DAL
             da.Fill(dt);
             return dt;
         }
+        public bool XoaTicket(int maTicket)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                SqlTransaction tran = conn.BeginTransaction();
+                try
+                {
+                    // 1. Xóa lịch sử xử lý ở bảng con trước để gỡ ràng buộc khóa ngoại
+                    string sqlHistory = "DELETE FROM LichSuXuLy WHERE MaTicket = @MaTicket";
+                    SqlCommand cmd1 = new SqlCommand(sqlHistory, conn, tran);
+                    cmd1.Parameters.AddWithValue("@MaTicket", maTicket);
+                    cmd1.ExecuteNonQuery();
 
+                    // 2. Xóa phiếu yêu cầu ở bảng cha
+                    string sqlTicket = "DELETE FROM YeuCauHoTro WHERE MaTicket = @MaTicket";
+                    SqlCommand cmd2 = new SqlCommand(sqlTicket, conn, tran);
+                    cmd2.Parameters.AddWithValue("@MaTicket", maTicket);
+                    int rows = cmd2.ExecuteNonQuery();
+
+                    tran.Commit();
+                    return rows > 0;
+                }
+                catch
+                {
+                    tran.Rollback();
+                    throw;
+                }
+            }
+        }
         // TAB 1: Gửi sự cố mới dùng SqlTransaction (Lưu đồng thời 2 bảng)
         public bool ThemSuCo(YeuCauHoTroDTO tc)
         {

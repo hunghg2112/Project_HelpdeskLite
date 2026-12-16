@@ -19,6 +19,8 @@ namespace HelpdeskLite.GUI.Tabs
 
         private void TaoGiaoDien()
         {
+            this.Size = new Size(1025, 570);
+
             Label lbl = new Label { Text = "Chọn 1 phiếu sự cố bên dưới rồi bấm nút cập nhật trạng thái:", Location = new Point(20, 20), AutoSize = true };
 
             btnDangXuLy = new Button { Text = "Chuyển sang: Đang xử lý", Location = new Point(20, 50), Width = 200, Height = 35, BackColor = Color.Khaki };
@@ -34,7 +36,8 @@ namespace HelpdeskLite.GUI.Tabs
                 ReadOnly = true,
                 AllowUserToAddRows = false,
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right
             };
 
             this.Controls.Add(lbl);

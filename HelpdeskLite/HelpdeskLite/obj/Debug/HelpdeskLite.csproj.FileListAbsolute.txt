@@ -7,3 +7,12 @@ D:\c#_baitap\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.Properties.Resourc
 D:\c#_baitap\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.csproj.CoreCompileInputs.cache
 D:\c#_baitap\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.exe
 D:\c#_baitap\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.pdb
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\bin\Debug\HelpdeskLite.exe.config
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\bin\Debug\HelpdeskLite.exe
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\bin\Debug\HelpdeskLite.pdb
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.csproj.AssemblyReference.cache
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.Properties.Resources.resources
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.csproj.GenerateResource.cache
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.exe
+C:\Users\Admin\Project_HelpdeskLite\HelpdeskLite\HelpdeskLite\obj\Debug\HelpdeskLite.pdb
