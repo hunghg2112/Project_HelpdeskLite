@@ -46,8 +46,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BUS\QuanTriBUS.cs" />
     <Compile Include="BUS\TicketBUS.cs" />
     <Compile Include="DAL\DatabaseAccess.cs" />
+    <Compile Include="DAL\QuanTriDAL.cs" />
     <Compile Include="DAL\TicketDAL.cs" />
     <Compile Include="DTO\HelpdeskDTO.cs" />
     <Compile Include="GUI\FrmLogin.cs">
@@ -56,10 +58,19 @@
     <Compile Include="GUI\frmMain.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="GUI\Tabs\ucTaiKhoan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\Tabs\ucThongKe.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="GUI\Tabs\ucDanhSachTicket.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="GUI\Tabs\ucGuiSuCo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\Tabs\ucLoaiSuCo.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="GUI\Tabs\ucXuLyKyThuat.cs">
@@ -89,5 +100,9 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="database\SQLQuery1.sql" />
+  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

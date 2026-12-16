@@ -38,5 +38,9 @@ namespace HelpdeskLite.BUS
         {
             return dal.CapNhatTrangThai(maTicket, trangThaiMoi);
         }
+        public bool XoaSuCo(int maTicket)
+        {
+            return dal.XoaTicket(maTicket);
+        }
     }
 }

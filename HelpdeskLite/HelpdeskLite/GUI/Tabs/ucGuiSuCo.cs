@@ -25,6 +25,9 @@ namespace HelpdeskLite.GUI.Tabs
 
         private void TaoGiaoDien()
         {
+            // Khai báo kích thước chuẩn của khung để tính chính xác lề khi giãn màn hình
+            this.Size = new Size(1025, 570);
+
             // Bên trái: Nhập thông tin
             Label lbl1 = new Label { Text = "Tiêu đề sự cố:", Location = new Point(20, 25), AutoSize = true };
             txtTieuDe = new TextBox { Location = new Point(20, 50), Width = 300 };
@@ -43,14 +46,15 @@ namespace HelpdeskLite.GUI.Tabs
             btnGui = new Button { Text = "Gửi Yêu Cầu", Location = new Point(20, 385), Width = 300, Height = 40, BackColor = Color.LightGreen };
             btnGui.Click += BtnGui_Click;
 
-            // Bên phải: Bảng danh sách phiếu
+            // Bên phải: Bảng danh sách phiếu (neo 4 cạnh để tự giãn kín màn hình)
             dgvDanhSach = new DataGridView
             {
                 Location = new Point(350, 25),
                 Size = new Size(650, 520),
                 ReadOnly = true,
                 AllowUserToAddRows = false,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right
             };
 
             this.Controls.Add(lbl1); this.Controls.Add(txtTieuDe);
@@ -83,14 +87,16 @@ namespace HelpdeskLite.GUI.Tabs
 
             if (bus.GuiYeuCau(tc, out string thongBao))
             {
-                MessageBox.Show(thongBao);
+                MessageBox.Show(thongBao, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtTieuDe.Clear();
                 txtMoTa.Clear();
+                txtTieuDe.Focus();
                 LoadData();
             }
             else
             {
-                MessageBox.Show(thongBao);
+                MessageBox.Show(thongBao, "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTieuDe.Focus();
             }
         }
     }
