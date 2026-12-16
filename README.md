@@ -54,5 +54,5 @@ Tổng hợp số liệu phiếu yêu cầu hỗ trợ theo trạng thái xử l
 2. **Chạy ứng dụng:** Mở `HelpdeskLite.sln` bằng Visual Studio, nhấn **Ctrl + Shift + B** để Build và nhấn **F5** để chạy chương trình.
 3. **Tài khoản đăng nhập mẫu:**
    - **Admin:** `admin` / `123456` (Toàn quyền 6 tab)
-   - **Kỹ thuật viên IT:** `it` / `123456` (4 tab nghiệp vụ & thống kê)
+   - **Kỹ thuật viên IT:** `it` / `123456` (3 tab nghiệp vụ & thống kê)
    - **Nhân viên:** `nv` / `123456` (2 tab gửi yêu cầu & tra cứu)
