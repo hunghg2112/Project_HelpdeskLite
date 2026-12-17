@@ -19,16 +19,55 @@ namespace HelpdeskLite.GUI
         private ucThongKe tab5;
         private ucTaiKhoan tab6;
 
+        // Cờ đánh dấu người dùng bấm Đăng xuất (true) hay bấm dấu X thoát hẳn (false)
+        public bool IsLogout { get; private set; } = false;
+
         public frmMain(NguoiDungDTO user)
         {
             this.currentUser = user;
-            this.Text = "Hệ thống Quản lý Sự cố CNTT - Xin chào: " + user.HoTen + " (" + user.VaiTro + ")";
-            this.Size = new Size(1050, 650);
+            this.Text = "Hệ thống Quản lý Sự cố CNTT - " + user.HoTen + " (" + user.VaiTro + ")";
+            this.Size = new Size(1050, 690);
             this.StartPosition = FormStartPosition.CenterScreen;
 
+            // 1. Thanh tiêu đề trên cùng chứa tên tài khoản + nút Đăng xuất
+            Panel pnlHeader = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 44,
+                BackColor = Color.FromArgb(232, 240, 250),
+                Padding = new Padding(15, 7, 15, 7)
+            };
+
+            Label lblUser = new Label
+            {
+                Text = $"Xin chào: {user.HoTen}   |   Vai trò: {user.VaiTro}",
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(25, 118, 210)
+            };
+
+            Button btnDangXuat = new Button
+            {
+                Text = "Đăng xuất",
+                Dock = DockStyle.Right,
+                Width = 105,
+                BackColor = Color.FromArgb(229, 57, 53),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Cursor = Cursors.Hand
+            };
+            btnDangXuat.FlatAppearance.BorderSize = 0;
+            btnDangXuat.Click += BtnDangXuat_Click;
+
+            // Add lblUser (Fill) trước, btnDangXuat (Right) sau để không bị chồng lên nhau
+            pnlHeader.Controls.Add(lblUser);
+            pnlHeader.Controls.Add(btnDangXuat);
+
+            // 2. Khởi tạo 6 Tab
             tabControl = new TabControl { Dock = DockStyle.Fill };
 
-            // Khởi tạo 6 Tab
             tp1 = new TabPage("1. Gửi Yêu Cầu");
             tab1 = new ucGuiSuCo(currentUser) { Dock = DockStyle.Fill };
             tp1.Controls.Add(tab1);
@@ -55,7 +94,7 @@ namespace HelpdeskLite.GUI
 
             tabControl.TabPages.AddRange(new TabPage[] { tp1, tp2, tp3, tp4, tp5, tp6 });
 
-            // Phân quyền hiển thị Tab theo từng vai trò
+            // Phân quyền hiển thị Tab theo vai trò
             string role = user.VaiTro.Trim();
             if (role == "NhanVien")
             {
@@ -73,7 +112,25 @@ namespace HelpdeskLite.GUI
             
 
             tabControl.SelectedIndexChanged += TabControl_SelectedIndexChanged;
+
+            // Lưu ý thứ tự Add: Dock.Fill (tabControl) phải Add trước Dock.Top (pnlHeader)
             this.Controls.Add(tabControl);
+            this.Controls.Add(pnlHeader);
+        }
+
+        private void BtnDangXuat_Click(object sender, EventArgs e)
+        {
+            DialogResult confirm = MessageBox.Show(
+                "Bạn có chắc chắn muốn đăng xuất khỏi tài khoản hiện tại?",
+                "Xác nhận đăng xuất",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm == DialogResult.Yes)
+            {
+                IsLogout = true;
+                this.Close();
+            }
         }
 
         private void TabControl_SelectedIndexChanged(object sender, EventArgs e)

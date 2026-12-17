@@ -157,12 +157,23 @@ namespace HelpdeskLite.GUI
             {
                 this.Hide();
                 frmMain f = new frmMain(user);
-                f.FormClosed += (s, args) => this.Close();
+                f.FormClosed += (s, args) =>
+                {
+                    if (f.IsLogout)
+                    {
+                        txtPass.Clear();
+                        this.Show();
+                        txtUser.Focus();
+                    }
+                    else
+                    {
+                        this.Close(); // Bấm dấu X trên frmMain thì thoát hẳn ứng dụng
+                    }
+                };
                 f.Show();
             }
             else
             {
-                // Hiện hộp thoại cảnh báo có biểu tượng tam giác chấm than vàng
                 MessageBox.Show(
                     "Sai tài khoản hoặc mật khẩu!",
                     "Cảnh báo đăng nhập",
@@ -172,5 +183,6 @@ namespace HelpdeskLite.GUI
                 txtPass.Focus();
             }
         }
+
     }
 }
